@@ -251,6 +251,14 @@ const SONIDOS = [
   } },
   { id:'audio2', e:'🎙️', nombre:'Mariano', tecla:'2', src:'sonidos/audio-2.mp3' },
   { id:'negro', e:'⚫️', nombre:'Negro', tecla:'3', src:'sonidos/negro.m4a' },
+  { id:'gorosito', e:'🕺', nombre:'Te bailó tácticamente', tecla:'4', src:'sonidos/az-gorosito.m4a' },
+  { id:'humo', e:'💨', nombre:'Hablá que sale humo', tecla:'5', src:'sonidos/az-humo.m4a' },
+  { id:'mejor', e:'🏆', nombre:'Soy el mejor de la Argentina', tecla:'6', src:'sonidos/az-mejor.m4a' },
+  { id:'verso', e:'🎭', nombre:'Es un verso', tecla:'7', src:'sonidos/az-verso.m4a' },
+  { id:'cacona', e:'💩', nombre:'Te hiciste cacona', tecla:'8', src:'sonidos/az-cacona.m4a' },
+  { id:'boludeces', e:'🤐', nombre:'Pará de decir boludeces', tecla:'9', src:'sonidos/az-boludeces.m4a' },
+  { id:'basta', e:'✋', nombre:'Basta, por favor', tecla:'0', src:'sonidos/az-basta.m4a' },
+  { id:'destrozado', e:'😤', nombre:'Destrozado, recontracaliente', tecla:'q', src:'sonidos/az-destrozado.m4a' },
 ];
 const audios = {};
 function tocar(id){
@@ -649,7 +657,7 @@ $('autoSnd').checked = store.get('pajapp.autoSnd', true);
 $('autoSnd').onchange = e => store.set('pajapp.autoSnd', e.target.checked);
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('dlg').open) return;
-  const s = SONIDOS.find(s => s.tecla === e.key);
+  const s = SONIDOS.find(s => s.tecla === e.key.toLowerCase());
   if (s) tocar(s.id);
 });
 
