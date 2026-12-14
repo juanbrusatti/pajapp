@@ -115,6 +115,49 @@ dialog textarea{resize:vertical;min-height:70px}
 .pad .k{font:600 11px Inter;opacity:.6;border:1px solid currentColor;border-radius:6px;padding:1px 5px}
 .auto{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
 .auto input{accent-color:var(--accent)}
+
+/* ---- Wrapped ---- */
+.wbtn{border:0;background:linear-gradient(135deg,#ff5a1f,#c026d3);color:#fff;border-radius:999px;padding:6px 14px;font:700 13px Inter;cursor:pointer;box-shadow:0 2px 10px rgba(192,38,211,.35)}
+.wr{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;padding:12px}
+.wr.open{display:flex}
+.wr .story{position:relative;width:min(420px,100%);height:min(760px,calc(100dvh - 24px));border-radius:28px;overflow:hidden;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;transition:background .5s}
+.wr .bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.wr .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.wr .bars i b{display:block;height:100%;width:0;background:#fff}
+.wr .top{position:absolute;top:24px;left:16px;right:10px;display:flex;align-items:center;gap:8px;z-index:4;font:700 13px Inter;opacity:.9}
+.wr .top .sp{flex:1}
+.wr .top button{border:0;background:rgba(0,0,0,.2);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.wr .tap{position:absolute;top:64px;bottom:0;z-index:2}
+.wr .tap.l{left:0;width:32%} .wr .tap.r{right:0;width:68%}
+.wr .slide{position:absolute;inset:0;z-index:1;padding:84px 28px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;pointer-events:none}
+.wr .slide .act{pointer-events:auto;position:relative;z-index:5}
+.wr .k{font:800 13px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.wr .h{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(30px,8.5vw,42px);line-height:1;letter-spacing:-.02em}
+.wr .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(96px,30vw,150px);line-height:.85;letter-spacing:-.05em}
+.wr .p{font-size:17px;line-height:1.4;opacity:.95}
+.wr .q{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(24px,7vw,32px);line-height:1.15;background:rgba(0,0,0,.18);border-radius:18px;padding:18px}
+.wr .big{font-size:92px;line-height:1}
+.wr .rows{display:flex;flex-direction:column;gap:10px}
+.wr .row{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px;font-size:16px}
+.wr .row b{font-family:"Bricolage Grotesque";font-size:28px;min-width:52px}
+.wr .row.me{background:#fff;color:#111}
+.wr .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr .grid2 div{background:rgba(0,0,0,.2);border-radius:16px;padding:12px}
+.wr .grid2 b{display:block;font-family:"Bricolage Grotesque";font-size:30px;line-height:1.05}
+.wr .grid2 span{font-size:12px;opacity:.85}
+.wr .btnw{border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter;cursor:pointer;background:#fff;color:#111}
+.wr .btnw.ghost{background:rgba(255,255,255,.18);color:#fff}
+.wr .slide > *{opacity:0;transform:translateY(18px)}
+.wr .slide.on > *{animation:wrIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+.wr .slide.on > *:nth-child(2){animation-delay:.25s}
+.wr .slide.on > *:nth-child(3){animation-delay:.6s}
+.wr .slide.on > *:nth-child(4){animation-delay:1s}
+.wr .slide.on > *:nth-child(5){animation-delay:1.4s}
+.wr .slide.on > *:nth-child(6){animation-delay:1.8s}
+@keyframes wrIn{to{opacity:1;transform:none}}
+.wr .blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.3;z-index:0;pointer-events:none;animation:wrFloat 9s ease-in-out infinite alternate}
+@keyframes wrFloat{to{transform:translate(30px,-40px) scale(1.15)}}
+@media (prefers-reduced-motion: reduce){ .wr .slide.on > *{animation:none;opacity:1;transform:none} .wr .blob{animation:none} }
 </style>
 </head>
 <body>
@@ -206,6 +249,18 @@ dialog textarea{resize:vertical;min-height:70px}
     </div>
   </form>
 </dialog>
+
+<div class="wr" id="wr" role="dialog" aria-modal="true" aria-label="Pajapp Wrapped">
+  <div class="story" id="wrStory">
+    <div class="blob" style="width:260px;height:260px;background:#ffd166;top:-60px;right:-80px"></div>
+    <div class="blob" style="width:200px;height:200px;background:#fff;bottom:-50px;left:-60px;animation-delay:-4s"></div>
+    <div class="bars" id="wrBars"></div>
+    <div class="top"><span id="wrWho"></span><span class="sp"></span>
+      <button id="wrMute" title="Sonido">🔊</button><button id="wrClose" title="Cerrar">✕</button></div>
+    <div id="wrSlides"></div>
+    <div class="tap l" id="wrPrev"></div><div class="tap r" id="wrNext"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -314,7 +369,7 @@ function setAuth(a){
 }
 function renderYo(){
   $('yoBox').innerHTML = yo
-    ? `Soy <b>🔒 ${esc(yo)} ${EMOJI[yo] || ''}</b> <button class="link" data-logout>salir</button>`
+    ? `<button class="wbtn" data-wrapped>🎁 Mi Wrapped</button> Soy <b>🔒 ${esc(yo)} ${EMOJI[yo] || ''}</b> <button class="link" data-logout>salir</button>`
     : `<button class="idbtn" data-login>¿Quién sos? Identificate</button>`;
 }
 function abrirAuth(){
@@ -554,6 +609,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   if (t.dataset.snd) tocar(t.dataset.snd);
   if (t.dataset.login !== undefined) abrirAuth();
+  if (t.dataset.wrapped !== undefined) abrirWrapped();
   if (t.dataset.logout !== undefined){
     if (confirm('¿Salir? Para volver a entrar como ' + yo + ' vas a necesitar tu PIN.')) setAuth(null);
   }
@@ -647,6 +703,7 @@ $('authForm').addEventListener('submit', async e => {
     $('authDlg').close();
     setAuth({ nombre, pin });
     toast(`Listo, sos ${nombre} ${EMOJI[nombre]} 🔒`);
+    setTimeout(abrirWrapped, 600);
   } catch (err) {
     toast(err.message);
   } finally { $('authGo').disabled = false; }
@@ -656,14 +713,254 @@ $('pads').innerHTML = SONIDOS.map(s => `<button class="pad" data-snd="${s.id}">$
 $('autoSnd').checked = store.get('pajapp.autoSnd', true);
 $('autoSnd').onchange = e => store.set('pajapp.autoSnd', e.target.checked);
 document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('dlg').open) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('dlg').open || wr) return;
   const s = SONIDOS.find(s => s.tecla === e.key.toLowerCase());
   if (s) tocar(s.id);
 });
 
+
+// ---- Wrapped ----
+const WR_ANIO = new Date().getFullYear();
+const WR_DUR = 7000;
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ALIAS = { matias:'Mati', 'matías':'Mati', agustin:'Puntano', 'agustín':'Puntano', 'agustin aka puntano':'Puntano' };
+function quienCargo(por){
+  const p = String(por || '').trim(), l = p.toLowerCase();
+  return NOMBRES.find(n => n.toLowerCase() === l) || ALIAS[l] || p;
+}
+function cuenta(arr){ const m = new Map(); arr.forEach(k => m.set(k, (m.get(k) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); }
+function diaKey(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function habil(d, dir){ const x = new Date(d); do { x.setDate(x.getDate() + dir); } while (x.getDay() === 0 || x.getDay() === 6); return x; }
+function fechaLinda(k){ const d = new Date(k + 'T12:00:00'); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; }
+
+function statsDe(n, anio){
+  const mias = anio.filter(x => x.nombre === n).map(x => ({ x, i: info(x) }));
+  const fechas = mias.map(o => new Date(o.x.fecha));
+  const dias = new Set(fechas.map(diaKey));
+  let racha = 0;
+  dias.forEach(k => {
+    const d = new Date(k + 'T12:00:00');
+    if (dias.has(diaKey(habil(d, -1)))) return;
+    let c = 0, cur = d; while (dias.has(diaKey(cur))) { c++; cur = habil(cur, 1); }
+    racha = Math.max(racha, c);
+  });
+  const ids = new Set(anio.map(x => x.id));
+  const mv = votos.filter(v => v.votante === n && ids.has(v.id));
+  const apel = mias.filter(o => o.x.apelada);
+  const anotadas = anio.filter(x => quienCargo(x.por) === n && x.nombre !== n);
+  return {
+    n, mias, total: mias.length,
+    pts: mias.reduce((t, o) => t + o.i.pts, 0),
+    hit: mias.filter(o => o.x.frase).sort((a, b) => (b.i.up - b.i.down) - (a.i.up - a.i.down) || b.i.up - a.i.up || b.x.frase.length - a.x.frase.length)[0] || null,
+    picoDia: cuenta(fechas.map(diaKey))[0] || null,
+    diaSem: cuenta(fechas.map(d => d.getDay()))[0] || null,
+    hora: cuenta(fechas.map(d => d.getHours()))[0] || null,
+    racha,
+    fans: cuenta(mias.map(o => quienCargo(o.x.por)).filter(p => p && p !== n && !/^[.\s]+$|^an[oó]nim/i.test(p))),
+    anotadas: anotadas.length,
+    victima: cuenta(anotadas.map(x => x.nombre))[0] || null,
+    apel: apel.length,
+    ganadas: apel.filter(o => o.i.estado === 'inocente').length,
+    perdidas: apel.filter(o => o.i.estado === 'culpable').length,
+    enJuicio: apel.filter(o => o.i.estado === 'juicio').length,
+    anuladas: mias.filter(o => o.i.estado === 'anulada').length,
+    jC: mv.filter(v => v.tipo === 'juicio' && v.valor > 0).length,
+    jI: mv.filter(v => v.tipo === 'juicio' && v.valor < 0).length,
+    up: mv.filter(v => v.tipo === 'voto' && v.valor > 0).length,
+    down: mv.filter(v => v.tipo === 'voto' && v.valor < 0).length,
+    cats: cuenta(mias.map(o => o.x.categoria).filter(c => c && c !== 'Otra')),
+  };
+}
+
+// Reparte un personaje distinto a cada uno: cada título va al que mejor encaja y que todavía no tiene uno
+function personajes(tabla){
+  const R = [
+    ['👑', 'El Rey de la Pajereada', t => tabla[0] === t ? 1 : 0, () => 'Nadie en la oficina se agrandó tanto como vos. Es un logro. Creo.'],
+    ['😇', 'El Santo de la Oficina', t => tabla[tabla.length - 1] === t ? 1 : 0, () => 'El que menos pajereó. O el que mejor se cubre.'],
+    ['⚖️', 'El Abogado del Diablo', t => t.apel, t => `Apelaste ${t.apel} ${t.apel === 1 ? 'vez' : 'veces'}. Inocente hasta que el jurado diga lo contrario.`],
+    ['🕵️', 'El Buchón Oficial', t => t.anotadas, t => `Anotaste ${t.anotadas} pajereadas ajenas. La oficina te teme.`],
+    ['🔨', 'El Juez de la Horca', t => t.jC - 2 * t.jI, t => `Votaste culpable ${t.jC} ${t.jC === 1 ? 'vez' : 'veces'}${t.jI ? ` y perdonaste solo ${t.jI}` : '. Cero piedad'}.`],
+    ['🎤', 'El Hitmaker', t => t.hit ? t.hit.i.up - t.hit.i.down : 0, t => `Tu frase “${t.hit.x.frase.slice(0, 60)}” la rompió en la oficina.`],
+    ['🔥', 'El Constante', t => t.racha, t => `Pajereaste ${t.racha} días hábiles seguidos. Disciplina de atleta.`],
+    ['👍', 'El Aplaudidor', t => t.up, t => `Repartiste ${t.up} 👍. Te encanta ver pajerear a los demás.`],
+  ];
+  const res = new Map();
+  R.forEach(([e, tit, score, desc]) => {
+    const libres = tabla.filter(t => !res.has(t.n) && score(t) > 0);
+    if (!libres.length) return;
+    const best = libres.reduce((a, b) => score(b) > score(a) ? b : a);
+    res.set(best.n, [e, tit, desc(best)]);
+  });
+  tabla.forEach(t => { if (!res.has(t.n)) res.set(t.n, ['🎭', 'El Pajero de Clase Media', 'Ni muy muy, ni tan tan. Pajereás lo justo y necesario.']); });
+  return res;
+}
+
+function wrappedSlides(n){
+  const anio = data.filter(x => new Date(x.fecha).getFullYear() === WR_ANIO);
+  const todos = NOMBRES.map(p => statsDe(p, anio));
+  const tabla = [...todos].sort((a, b) => b.pts - a.pts || b.total - a.total);
+  const s = todos.find(t => t.n === n), rank = tabla.indexOf(s) + 1;
+  const prom = anio.length / NOMBRES.length;
+  const desdeTxt = anio.length ? (() => { const d = new Date(Math.min(...anio.map(x => +new Date(x.fecha)))); return `${d.getDate()} de ${MESES[d.getMonth()]}`; })() : '';
+  const [pe, pt, pd] = personajes(tabla).get(n);
+  const E = EMOJI[n] || '🤚';
+  const L = [];
+
+  L.push({ bg:'linear-gradient(160deg,#ff5a1f,#c026d3 70%,#4c1d95)', snd:'chicling', html:`
+    <div class="big">${E}</div>
+    <div class="k">Pajapp Wrapped ${WR_ANIO}</div>
+    <div class="h">${esc(n)}, este fue tu año pajereando.</div>
+    <div class="p">${desdeTxt ? `Desde el ${desdeTxt} la oficina anotó todo. Absolutamente todo.` : 'Todavía no hay datos de este año.'}</div>` });
+
+  if (!s.total) {
+    L.push({ bg:'linear-gradient(160deg,#0ea5e9,#22c55e)', html:`
+      <div class="k">Tus pajereadas</div><div class="n">0</div>
+      <div class="h">Cero. Nada. Ni una.</div>
+      <div class="p">O sos un santo, o tenés a toda la oficina comprada.</div>` });
+  } else {
+    const dif = prom ? Math.round((s.total / prom - 1) * 100) : 0;
+    const coment = rank === 1 ? 'Número uno. Felicitaciones (?)' : rank <= 3 ? 'Podio. Casi, casi.' : rank <= 5 ? 'Mitad de tabla. Pajero promedio.' : 'Abajo de todo. Sospechoso.';
+    L.push({ bg:'linear-gradient(160deg,#1d4ed8,#7c3aed)', snd: rank === 1 ? 'mejor' : null, html:`
+      <div class="k">Este año te anotaron</div><div class="n">${s.total}</div>
+      <div class="h">pajereadas.</div>
+      <div class="p">${dif >= 0 ? `Un <b>${dif}% más</b>` : `Un <b>${-dif}% menos</b>`} que el promedio de la oficina.${s.anuladas ? ` Y te salvaste de ${s.anuladas} que el pueblo anuló.` : ''}</div>` });
+
+    L.push({ bg:'linear-gradient(160deg,#111827,#374151)', html:`
+      <div class="k">El ranking ${WR_ANIO}</div>
+      <div class="h">Quedaste #${rank} de ${NOMBRES.length}.</div>
+      <div class="rows">${tabla.slice(0, 5).concat(rank > 5 ? [s] : []).map(t => `<div class="row ${t.n === n ? 'me' : ''}"><b>#${tabla.indexOf(t) + 1}</b>${EMOJI[t.n]} ${esc(t.n)}<span style="margin-left:auto;opacity:.8">${t.pts} pts</span></div>`).join('')}</div>
+      <div class="p">${coment}</div>` });
+
+    if (s.hit) L.push({ bg:'linear-gradient(160deg,#f59e0b,#ef4444)', snd:'gorosito', html:`
+      <div class="k">Tu hit del año 🎧</div>
+      <div class="q">“${esc(s.hit.x.frase)}”</div>
+      <div class="p">${s.hit.i.up ? `${s.hit.i.up} 👍${s.hit.i.down ? ` · ${s.hit.i.down} 👎` : ''} — la oficina la aplaudió.` : 'Nadie la votó, pero nosotros la elegimos igual.'}<br><span style="opacity:.8">${fmt(s.hit.x.fecha)}${s.hit.x.por ? ' · anotada por ' + esc(s.hit.x.por) : ''}</span></div>` });
+
+    L.push({ bg:'linear-gradient(160deg,#059669,#0891b2)', html:`
+      <div class="k">Tu ritmo</div>
+      <div class="h">Tu día más pajero fue el ${fechaLinda(s.picoDia[0])}.</div>
+      <div class="p">Ese día te anotaron <b>${s.picoDia[1]}</b>. Tu día favorito para agrandarte: los <b>${DIAS[s.diaSem[0]]}</b>. Hora pico: <b>${s.hora[0]}hs</b>.</div>
+      ${s.racha >= 2 ? `<div class="q">🔥 Racha: ${s.racha} días hábiles seguidos</div>` : ''}` });
+
+    if (s.cats.length && s.cats[0][1] >= 2) L.push({ bg:'linear-gradient(160deg,#db2777,#f97316)', html:`
+      <div class="big">${CAT_E[s.cats[0][0]] || '🎲'}</div>
+      <div class="k">Tu género favorito</div>
+      <div class="h">${esc(s.cats[0][0])}</div>
+      <div class="p">${s.cats[0][1]} pajereadas de ${esc(s.cats[0][0]).toLowerCase()}. Ya es tu marca registrada.</div>` });
+  }
+
+  const fan = s.fans[0];
+  if (fan || s.anotadas) L.push({ bg:'linear-gradient(160deg,#7c3aed,#db2777)', html:`
+    <div class="k">Tus fans</div>
+    ${fan ? `<div class="h">Tu fan #1: ${esc(fan[0])} ${EMOJI[fan[0]] || ''}</div><div class="p">Te anotó <b>${fan[1]}</b> ${fan[1] === 1 ? 'vez' : 'veces'}. Te escucha más que tu vieja.</div>` : `<div class="h">Nadie te anotó con nombre.</div>`}
+    ${s.fans.length > 1 ? `<div class="rows">${s.fans.slice(1, 3).map(f => `<div class="row"><b>${f[1]}</b>${esc(f[0])}</div>`).join('')}</div>` : ''}
+    ${s.anotadas ? `<div class="p">Y vos anotaste <b>${s.anotadas}</b> ajenas${s.victima ? `, sobre todo a <b>${esc(s.victima[0])} ${EMOJI[s.victima[0]]}</b> (${s.victima[1]})` : ''}.</div>` : ''}` });
+
+  L.push({ bg:'linear-gradient(160deg,#4338ca,#5b5bd6 60%,#0f172a)', snd: s.perdidas ? 'cacona' : null, html:`
+    <div class="k">⚖️ Tribunal de la Pajapp</div>
+    <div class="h">${s.apel ? `Apelaste ${s.apel} ${s.apel === 1 ? 'vez' : 'veces'}.` : 'Nunca apelaste. Aceptaste tu destino.'}</div>
+    ${s.apel ? `<div class="grid2"><div><b>${s.ganadas}</b><span>😇 ganadas</span></div><div><b>${s.perdidas}</b><span>🔨 perdidas (×2)</span></div></div>` : ''}
+    <div class="p">Como jurado votaste <b>${s.jC}</b> veces culpable y <b>${s.jI}</b> inocente.${s.up + s.down ? ` Además repartiste ${s.up} 👍 y ${s.down} 👎.` : ''}</div>` });
+
+  L.push({ bg:'linear-gradient(160deg,#ff5a1f,#f2b705)', snd:'mejor', html:`
+    <div class="k">Tu personaje ${WR_ANIO}</div>
+    <div class="big">${pe}</div>
+    <div class="h">${pt}</div>
+    <div class="p">${pd}</div>` });
+
+  L.push({ bg:'linear-gradient(160deg,#c026d3,#ff5a1f)', fin:true, html:`
+    <div class="k">${E} ${esc(n)} · Pajapp Wrapped ${WR_ANIO}</div>
+    <div class="h">${pe} ${pt}</div>
+    <div class="grid2">
+      <div><b>#${rank}</b><span>en el ranking</span></div>
+      <div><b>${s.total}</b><span>pajereadas</span></div>
+      <div><b>${s.pts}</b><span>puntos</span></div>
+      <div><b>${s.racha || 0}</b><span>días de racha</span></div>
+    </div>
+    ${s.hit ? `<div class="q" style="font-size:20px">“${esc(s.hit.x.frase)}”</div>` : ''}
+    <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btnw" data-wr="again">↺ Ver de nuevo</button><button class="btnw ghost" data-wr="close">Cerrar</button></div>` });
+
+  return L;
+}
+
+let wr = null;
+function abrirWrapped(){
+  if (!yo) { abrirAuth(); return; }
+  const slides = wrappedSlides(yo);
+  $('wrWho').textContent = `${EMOJI[yo] || ''} ${yo}`;
+  $('wrBars').innerHTML = slides.map(() => '<i><b></b></i>').join('');
+  $('wrSlides').innerHTML = slides.map(x => `<div class="slide">${x.html}</div>`).join('');
+  wr = { slides, i: -1, t0: 0, paused: false, pausedAt: 0, raf: 0 };
+  $('wr').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  store.set('pajapp.wrVisto', { n: yo, anio: WR_ANIO });
+  wrIr(0);
+  wrLoop();
+}
+function cerrarWrapped(){
+  if (!wr) return;
+  cancelAnimationFrame(wr.raf); wr = null;
+  $('wr').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function wrIr(i){
+  if (!wr) return;
+  i = Math.max(0, Math.min(wr.slides.length - 1, i));
+  wr.i = i; wr.t0 = performance.now(); wr.pausedAt = 0;
+  const sl = wr.slides[i];
+  $('wrStory').style.background = sl.bg;
+  document.querySelectorAll('#wrSlides .slide').forEach((el, k) => { el.classList.toggle('on', k === i); el.style.visibility = k === i ? 'visible' : 'hidden'; });
+  document.querySelectorAll('#wrBars b').forEach((b, k) => b.style.width = k < i ? '100%' : '0');
+  if (sl.snd && !store.get('pajapp.wrMute', false)) tocar(sl.snd);
+}
+function wrLoop(){
+  if (!wr) return;
+  const now = performance.now();
+  if (!wr.paused) {
+    const sl = wr.slides[wr.i];
+    const p = Math.min(1, (now - wr.t0) / WR_DUR);
+    const b = document.querySelectorAll('#wrBars b')[wr.i]; if (b) b.style.width = (p * 100) + '%';
+    if (p >= 1 && !sl.fin) wrIr(wr.i + 1);
+  }
+  wr.raf = requestAnimationFrame(wrLoop);
+}
+function wrPausa(on){
+  if (!wr) return;
+  if (on && !wr.paused) { wr.paused = true; wr.pausedAt = performance.now(); }
+  if (!on && wr.paused) { wr.paused = false; wr.t0 += performance.now() - wr.pausedAt; }
+}
+$('wrNext').onclick = () => wr && (wr.i === wr.slides.length - 1 ? null : wrIr(wr.i + 1));
+$('wrPrev').onclick = () => wr && wrIr(wr.i - 1);
+['wrNext', 'wrPrev'].forEach(id => {
+  $(id).addEventListener('pointerdown', () => { const t = setTimeout(() => wrPausa(true), 250); $(id)._t = t; });
+  $(id).addEventListener('pointerup', () => { clearTimeout($(id)._t); wrPausa(false); });
+  $(id).addEventListener('pointerleave', () => { clearTimeout($(id)._t); wrPausa(false); });
+});
+$('wrClose').onclick = cerrarWrapped;
+const pintarMute = () => $('wrMute').textContent = store.get('pajapp.wrMute', false) ? '🔇' : '🔊';
+$('wrMute').onclick = () => { store.set('pajapp.wrMute', !store.get('pajapp.wrMute', false)); pintarMute(); };
+pintarMute();
+$('wr').addEventListener('click', e => {
+  if (e.target === $('wr')) cerrarWrapped();
+  const b = e.target.closest('[data-wr]'); if (!b) return;
+  if (b.dataset.wr === 'again') wrIr(0);
+  if (b.dataset.wr === 'close') cerrarWrapped();
+});
+document.addEventListener('keydown', e => {
+  if (!wr) return;
+  if (e.key === 'Escape') cerrarWrapped();
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (wr.i < wr.slides.length - 1) wrIr(wr.i + 1); }
+  if (e.key === 'ArrowLeft') wrIr(wr.i - 1);
+}, true);
+function wrPendiente(){
+  const v = store.get('pajapp.wrVisto', null);
+  return yo && data.length && !(v && v.n === yo && v.anio === WR_ANIO);
+}
+
 if (!SCRIPT_URL) $('warn').innerHTML = '<div class="warn">Modo demo: los datos se guardan solo en este navegador.</div>';
 render();
-load().then(() => { if (!yo) abrirAuth(); });
+load().then(() => { if (!yo) abrirAuth(); else if (wrPendiente()) abrirWrapped(); });
 setInterval(load, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 </script>
