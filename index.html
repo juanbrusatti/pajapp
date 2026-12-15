@@ -158,22 +158,62 @@ dialog textarea{resize:vertical;min-height:70px}
 .wr .blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.3;z-index:0;pointer-events:none;animation:wrFloat 9s ease-in-out infinite alternate}
 @keyframes wrFloat{to{transform:translate(30px,-40px) scale(1.15)}}
 @media (prefers-reduced-motion: reduce){ .wr .slide.on > *{animation:none;opacity:1;transform:none} .wr .blob{animation:none} }
+
+/* ---- Modo fiestas pajeras ---- */
+.xm{display:none}
+body.xmas .xm{display:revert}
+body.xmas .xm-flex{display:flex}
+.xm-flex{display:none}
+h1{position:relative}
+.gorro{position:absolute;left:-14px;top:-26px;width:56px;transform:rotate(-22deg);pointer-events:none}
+.fiestas{background:linear-gradient(135deg,#0f3d2e,#14532d 55%,#7f1d1d);color:#fff;border-radius:24px;padding:16px 20px;margin-bottom:20px;align-items:center;gap:18px;position:relative;overflow:hidden}
+.fiestas .arbol{width:150px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.fiestas .arbol .tw{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.25}}
+.fiestas .txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fiestas .lbl{font:800 12px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.fiestas h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(24px,4.5vw,38px);line-height:1;margin:0}
+.fiestas .cd{font-size:15px;opacity:.95}
+.fiestas .cd b{font-family:"Bricolage Grotesque";font-size:22px;color:#fde68a}
+.fiestas .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fiestas .acts button{border:0;border-radius:999px;padding:9px 14px;font:700 14px Inter;cursor:pointer;background:#fff;color:#14532d}
+.fiestas .acts button.g{background:rgba(255,255,255,.15);color:#fff}
+@media (max-width:560px){ .fiestas{flex-direction:column;text-align:center} .fiestas .acts{justify-content:center} .fiestas .arbol{width:130px} }
+.nieve{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.nieve i{position:absolute;top:-40px;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.25);animation:caer linear infinite;font-style:normal}
+.nieve i svg{display:block}
+@keyframes caer{to{transform:translateY(calc(100vh + 80px)) rotate(var(--r,180deg))}}
+.canon{position:fixed;bottom:-6px;width:52px;pointer-events:none;z-index:2}
+.canon.izq{left:10px;transform:rotate(14deg)} .canon.der{right:10px;transform:rotate(-14deg)}
+@media (max-width:560px){ .canon{width:38px} }
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion: reduce){ .nieve{display:none!important} .fiestas .arbol .tw{animation:none} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Paj<span>app</span></h1>
+      <h1><svg class="gorro xm" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40 C14 18 30 4 48 8 C40 16 40 28 44 40 Z" fill="#dc2626"/><rect x="2" y="36" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="8" r="6" fill="#fff"/></svg>Paj<span>app</span></h1>
       <p class="sub">El contador oficial de pajereadas de la oficina. Lo decidimos nosotros.</p>
     </div>
     <div class="hright">
       <div class="yo" id="yoBox"></div>
+      <button class="link" id="xmToggle" style="border:0;background:transparent;color:var(--muted);font:500 13px Inter;cursor:pointer;text-decoration:underline"></button>
       <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">conectando…</span></div>
     </div>
   </header>
 
   <div id="warn"></div>
+  <div class="fiestas xm-flex" id="fiestas">
+    <svg class="arbol" id="arbol" viewBox="0 0 220 270" aria-label="Árbol de navidad de penes"></svg>
+    <div class="txt">
+      <span class="lbl">🎄 Temporada pajera <span id="xmAnio"></span></span>
+      <h2>¡Feliz Pajidad y próspero año pajero!</h2>
+      <div class="cd" id="xmCd"></div>
+      <div class="acts"><button id="xmFuegos">🎆 Tirar fuegos</button><button class="g" id="xmJefe">🙈 Modo jefe</button></div>
+    </div>
+  </div>
   <div id="hero"></div>
 
   <div class="board">
@@ -264,6 +304,19 @@ dialog textarea{resize:vertical;min-height:70px}
 
 <div class="toast" id="toast"></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp" viewBox="0 0 40 64">
+    <circle cx="12" cy="53" r="9.5" stroke="#1d1a16" stroke-width="2.5"/>
+    <circle cx="28" cy="53" r="9.5" stroke="#1d1a16" stroke-width="2.5"/>
+    <rect x="11" y="13" width="18" height="40" rx="9" stroke="#1d1a16" stroke-width="2.5"/>
+    <ellipse cx="20" cy="14" rx="11" ry="10" stroke="#1d1a16" stroke-width="2.5"/>
+    <path d="M20 5 v5" stroke="#1d1a16" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+<div class="nieve xm" id="nieve" aria-hidden="true"></div>
+<svg class="canon izq xm" viewBox="0 0 40 64" aria-hidden="true"><use href="#pp" fill="#f4b183"/></svg>
+<svg class="canon der xm" viewBox="0 0 40 64" aria-hidden="true"><use href="#pp" fill="#f4b183"/></svg>
+<canvas id="fx" class="xm" aria-hidden="true"></canvas>
 <script>
 // ⚙️ URL del Web App de Google Apps Script
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzrnK_2ID1uhDrbLEtsfXJXS5qu-V09loWCdrTGgimm6172__Q79wdc2nC061rlh2r/exec';
@@ -670,6 +723,7 @@ $('form').addEventListener('submit', async e => {
     apply(await api({ action:'add', nombre: n, frase, por, categoria: c0 }));
     render();
     toast(`+1 para ${n} 🤚`);
+    fuegos(2);
     if ($('autoSnd').checked) tocar('chicling');
     const c = $('c-' + n); if (c){ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
   } catch (err) {
@@ -957,6 +1011,124 @@ function wrPendiente(){
   const v = store.get('pajapp.wrVisto', null);
   return yo && data.length && !(v && v.n === yo && v.anio === WR_ANIO);
 }
+
+
+// ---- Modo fiestas pajeras ----
+const XM_AUTO = (() => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); })();
+const SUB_NORMAL = document.querySelector('.sub').textContent;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fiestasOn(){ const v = store.get('pajapp.fiestas', null); return v === null ? XM_AUTO : v; }
+function pintarFiestas(){
+  const on = fiestasOn();
+  document.body.classList.toggle('xmas', on);
+  $('xmToggle').textContent = on ? '' : '🎄 activar fiestas';
+  $('xmToggle').hidden = on;
+  document.querySelector('.sub').textContent = on ? 'Felices fiestas pajeras 🎄 Lo decidimos nosotros.' : SUB_NORMAL;
+  if (on) { armarArbol(); armarNieve(); cuentaRegresiva(); }
+}
+$('xmJefe').onclick = () => { store.set('pajapp.fiestas', false); pintarFiestas(); toast('🙈 Modo jefe: fiestas ocultas'); };
+$('xmToggle').onclick = () => { store.set('pajapp.fiestas', true); pintarFiestas(); fuegos(3); };
+$('xmFuegos').onclick = () => fuegos(5);
+
+function armarArbol(){
+  const svg = $('arbol'); if (svg.dataset.ok) return; svg.dataset.ok = 1;
+  const verdes = ['#15803d', '#16a34a', '#22c55e', '#166534', '#4ade80'];
+  const adornos = ['#ef4444', '#facc15', '#ffffff', '#60a5fa', '#f472b6'];
+  let h = '';
+  for (let r = 0; r < 5; r++) {
+    for (let i = 0; i <= r; i++) {
+      const x = 110 + (i - r / 2) * 36, y = 34 + r * 38, rot = (i - r / 2) * 7;
+      h += `<use href="#pp" x="${x - 15}" y="${y}" width="30" height="48" fill="${verdes[(r + i) % verdes.length]}" transform="rotate(${rot} ${x} ${y + 24})"/>`;
+      h += `<circle class="tw" cx="${x + (i % 2 ? 9 : -9)}" cy="${y + 30}" r="4.5" fill="${adornos[(r * 3 + i) % adornos.length]}" style="animation-delay:${((r + i) % 4) * .4}s"/>`;
+    }
+  }
+  h += `<use href="#pp" x="96" y="222" width="28" height="44" fill="#92400e"/>`;
+  h += `<polygon class="tw" points="110,2 116,18 133,18 119,28 124,44 110,34 96,44 101,28 87,18 104,18" fill="#facc15" stroke="#a16207" stroke-width="2"/>`;
+  svg.innerHTML = h;
+}
+
+function armarNieve(){
+  const box = $('nieve'); if (box.dataset.ok || reduceMotion) return; box.dataset.ok = 1;
+  let h = '';
+  for (let k = 0; k < 26; k++) {
+    const pene = k % 3 === 0, size = pene ? 14 + Math.random() * 10 : 10 + Math.random() * 14;
+    const dur = 9 + Math.random() * 10, del = -Math.random() * dur, left = Math.random() * 100;
+    h += `<i style="left:${left}%;font-size:${size}px;opacity:${.5 + Math.random() * .5};animation-duration:${dur}s;animation-delay:${del}s;--r:${(Math.random() * 360 - 180) | 0}deg">${pene
+      ? `<svg width="${size}" height="${size * 1.6}" viewBox="0 0 40 64"><use href="#pp" fill="#fff"/></svg>` : '❄'}</i>`;
+  }
+  box.innerHTML = h;
+}
+
+function cuentaRegresiva(){
+  const now = new Date(Date.now() + offset), y = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+  $('xmAnio').textContent = now.getMonth() === 11 ? now.getFullYear() : y - 1 + '/' + y;
+  const fin = new Date(y, 0, 1), ms = fin - now;
+  let t;
+  if (now.getMonth() === 0) t = `🥂 <b>¡Feliz ${y}!</b> Que sea un año lleno de pajereadas.`;
+  else if (ms > 86400000) { const d = Math.ceil(ms / 86400000); t = `Faltan <b>${d} días</b> para el ${y}. Pajereen con responsabilidad.`; }
+  else { const hh = Math.floor(ms / 3600000), mm = Math.floor(ms / 60000) % 60, ss = Math.floor(ms / 1000) % 60;
+    t = `Faltan <b>${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}</b> para el ${y} 🥂`; }
+  $('xmCd').innerHTML = t;
+}
+setInterval(() => { if (fiestasOn()) cuentaRegresiva(); }, 1000);
+
+// Fuegos artificiales blancos que salen de los cañones
+const fx = { cv: $('fx'), parts: [], rockets: [], raf: 0, noche: 0 };
+fx.ctx = fx.cv.getContext('2d');
+function fxSize(){ const r = devicePixelRatio || 1; fx.cv.width = innerWidth * r; fx.cv.height = innerHeight * r; fx.ctx.setTransform(r, 0, 0, r, 0, 0); }
+addEventListener('resize', fxSize); fxSize();
+function lanzar(){
+  const c = [...document.querySelectorAll('.canon')]; if (!c.length) return;
+  const izq = Math.random() < .5, el = c[izq ? 0 : 1], b = el.getBoundingClientRect();
+  const x = b.left + b.width / 2 + (izq ? 6 : -6), y = b.top + 4, g = .16;
+  const alto = innerHeight * (.4 + Math.random() * .35);
+  const vy = -Math.sqrt(2 * g * alto), t = -vy / g;
+  const destino = innerWidth * (.2 + Math.random() * .6);
+  fx.rockets.push({ x, y, vx: (destino - x) / t, vy, g, tr: [] });
+}
+function explotar(x, y){
+  const n = 70 + Math.random() * 40;
+  for (let k = 0; k < n; k++) {
+    const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 5.5;
+    fx.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, dec: .006 + Math.random() * .008, r: 1.8 + Math.random() * 2.6 });
+  }
+  for (let k = 0; k < 14; k++) fx.parts.push({ x, y, vx: (Math.random() - .5) * 1.5, vy: Math.random() * 1.5, life: 1, dec: .006, r: 3 + Math.random() * 2, gota: true });
+}
+function fxLoop(){
+  const c = fx.ctx; c.clearRect(0, 0, innerWidth, innerHeight);
+  // cielo de noche mientras hay fuegos, para que se vean los blancos
+  const activo = fx.rockets.length || fx.parts.length > 40;
+  fx.noche = activo ? Math.min(.62, fx.noche + .03) : Math.max(0, fx.noche - .015);
+  if (fx.noche > 0) { c.fillStyle = `rgba(6,10,30,${fx.noche})`; c.fillRect(0, 0, innerWidth, innerHeight); }
+  fx.rockets = fx.rockets.filter(r => {
+    r.tr.push([r.x, r.y]); if (r.tr.length > 10) r.tr.shift();
+    r.x += r.vx; r.y += r.vy; r.vy += r.g;
+    c.strokeStyle = 'rgba(255,253,240,.7)'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
+    r.tr.forEach(([a, b], k) => k ? c.lineTo(a, b) : c.moveTo(a, b)); c.lineTo(r.x, r.y); c.stroke();
+    if (r.vy >= -.4) { explotar(r.x, r.y); return false; }
+    return true;
+  });
+  fx.parts = fx.parts.filter(p => {
+    p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + (p.gota ? .09 : .045); p.life -= p.dec;
+    if (p.life <= 0) return false;
+    c.globalAlpha = Math.max(0, p.life);
+    c.fillStyle = p.gota ? '#fffdf0' : '#ffffff';
+    c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 6;
+    c.beginPath();
+    if (p.gota) c.ellipse(p.x, p.y, p.r * .75, p.r * 1.3, 0, 0, Math.PI * 2); else c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    c.fill(); c.globalAlpha = 1; c.shadowBlur = 0;
+    return true;
+  });
+  fx.raf = (fx.rockets.length || fx.parts.length || fx.noche > 0) ? requestAnimationFrame(fxLoop) : 0;
+}
+function fuegos(n = 3){
+  if (!fiestasOn() || reduceMotion) return;
+  for (let k = 0; k < n; k++) setTimeout(() => { lanzar(); if (!fx.raf) fx.raf = requestAnimationFrame(fxLoop); }, k * 380 + Math.random() * 200);
+}
+// En Año Nuevo, fuegos solos cada tanto
+setInterval(() => { const d = new Date(); if ((d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 22) || (d.getMonth() === 0 && d.getDate() === 1)) fuegos(4); }, 20000);
+pintarFiestas();
+if (fiestasOn()) setTimeout(() => fuegos(3), 1200);
 
 if (!SCRIPT_URL) $('warn').innerHTML = '<div class="warn">Modo demo: los datos se guardan solo en este navegador.</div>';
 render();
